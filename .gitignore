@@ -1,0 +1,8 @@
+*.mp4
+*.gif
+
+build/
+gifs/*
+!gifs/00_here_go_the_gifs.txt
+
+*.tar.gz
