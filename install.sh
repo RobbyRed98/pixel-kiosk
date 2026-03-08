@@ -10,7 +10,6 @@ sudo apt install -y --no-install-recommends \
   wlr-randr \
   chromium \
   rpi-chromium-mods \
-  seatd \
   xdg-user-dirs
 
 # 2. Setup Kiosk Content
@@ -28,9 +27,9 @@ chmod +x ~/.config/labwc/autostart
 # 4. Enable auto shell login (B2)
 sudo raspi-config nonint do_boot_behaviour B2
 
-# 5. Ensure 376MB GPU Memory
+# 5. Ensure 128MB GPU Memory
 if ! grep -q "^gpu_mem=" /boot/firmware/config.txt ; then
-  echo "gpu_mem=376" | sudo tee -a /boot/firmware/config.txt
+  echo "gpu_mem=128" | sudo tee -a /boot/firmware/config.txt
 else
   sudo sed -i 's/^gpu_mem=.*/gpu_mem=376/' /boot/firmware/config.txt
 fi
@@ -45,10 +44,6 @@ if [ "$(tty)" = "/dev/tty1" ] && [ -z "$WAYLAND_DISPLAY" ]; then
     export XDG_SESSION_TYPE=wayland
     export XDG_CURRENT_DESKTOP=labwc
 
-    echo "B2 Login detected. Waiting for hardware..."
-    # Wait for devices (touchscreen/display) to settle
-    udevadm settle --timeout=15
-
     exec labwc &
 
     # Wait for Wayland socket to appear
@@ -58,7 +53,7 @@ if [ "$(tty)" = "/dev/tty1" ] && [ -z "$WAYLAND_DISPLAY" ]; then
             break
         fi
         echo "${i}. Waiting for Wayland socket..."
-        sleep 1
+        sleep 0.1
     done
 
     sleep 5

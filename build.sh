@@ -8,6 +8,7 @@ INSTALL_ARCHIVE="pixel-kiosk.tar.gz"
 DATA_ARCHIVE="pixel-kiosk-data.tar.gz"
 
 cleanup () {
+    rm build -r
     find "$GIFS_DIR" -name "*.mp4" -delete
     rm $DATA_ARCHIVE
 }
